@@ -28,4 +28,12 @@ pub enum StakingError {
     InvalidConfig = 10,
     /// Arithmetic overflow.
     MathOverflow = 11,
+    /// The contract has not been initialized.
+    NotInitialized = 12,
+    /// The contract has already been initialized.
+    AlreadyInitialized = 13,
+    /// The caller is not authorized to perform this action.
+    Unauthorized = 14,
+    /// The requested operation is not allowed in the current state.
+    InvalidState = 15,
 }

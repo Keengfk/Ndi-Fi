@@ -23,7 +23,7 @@ defaults:
 
 jobs:
   check:
-    name: fmt, clippy, test, build
+    name: Stellar (required) - fmt, clippy, test, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,11 +60,11 @@ jobs:
       - name: cargo fmt --check
         run: docker run --rm ndi-fi-stellar cargo fmt --all --check
 
-      - name: cargo clippy
+      - name: cargo clippy (warnings are errors)
         run: docker run --rm ndi-fi-stellar cargo clippy --all-targets --locked -- -D warnings
 
-      - name: cargo test
-        run: cargo test --locked
+      - name: cargo test --workspace
+        run: cargo test --workspace --locked
 
       - name: stellar contract build
         run: |
